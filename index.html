@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Modules: AI/ML and Quant Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf1f0;--surface:#fbfcfc;--ink:#14262b;--muted:#566a6f;--line:#cfdad9;--done:#2c7a4b;--focus:#e0a526;
+  --p0:#17667f;--p1:#9a5f00;--p2:#5a4a8a;--p3:#a33a5b;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1b1e;--surface:#16272b;--ink:#e6efee;--muted:#9bb0b3;--line:#2a4046;--done:#6fcf97;
+  --p0:#6cc3dc;--p1:#e8b95a;--p2:#b8a8ee;--p3:#f08aa8;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1b1e;--surface:#16272b;--ink:#e6efee;--muted:#9bb0b3;--line:#2a4046;--done:#6fcf97;
+  --p0:#6cc3dc;--p1:#e8b95a;--p2:#b8a8ee;--p3:#f08aa8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 64px}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;margin:0;line-height:1.15}
+h1{font-size:clamp(2.3rem,7vw,4rem);font-weight:800;letter-spacing:-.03em}
+.lede{max-width:60ch;color:var(--muted);margin:12px 0 0}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.setup{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.setup label{font-weight:600}
+.setup input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.setup span{color:var(--muted);font-size:.9rem}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 8px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pcard b{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800}
+.pcard span{color:var(--muted);font-size:.9rem;margin-left:6px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--done))}
+.tabs{display:flex;gap:6px;margin:24px 0 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:600 1rem "IBM Plex Sans",sans-serif;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--c,var(--ink))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 .92rem "IBM Plex Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.t0{--c:var(--p0)}.t1{--c:var(--p1)}.t2{--c:var(--p2)}.t3{--c:var(--p3)}
+.goal{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:16px 18px}
+.goal h2{font-size:1.5rem}
+.goal ul{margin:8px 0 0;padding-left:20px}
+.goal p{margin:6px 0 0;color:var(--muted)}
+.sec{margin:26px 0 8px;font-size:1.15rem}
+.gantt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.g-axis{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.g-row{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 0;cursor:pointer;color:var(--ink);font:inherit}
+.g-row small{display:block;font-size:.84rem}
+.g-row small b{color:var(--c)}
+.g-track{position:relative;height:10px;background:var(--line);border-radius:5px;margin-top:3px;background-image:linear-gradient(90deg,transparent calc(25% - 1px),var(--surface) calc(25% - 1px) 25%,transparent 25% calc(50% - 1px),var(--surface) calc(50% - 1px) 50%,transparent 50% calc(75% - 1px),var(--surface) calc(75% - 1px) 75%,transparent 75%)}
+.g-track i{position:absolute;top:0;bottom:0;background:var(--c);border-radius:5px}
+.course{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px}
+.course>summary,.week>summary{cursor:pointer;list-style:none}
+.course>summary::-webkit-details-marker,.week>summary::-webkit-details-marker{display:none}
+.c-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.c-head h3{font-size:1.1rem;flex:1 1 280px}
+.c-head h3::before,.week>summary::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--c);transition:transform .15s}
+.course[open]>summary h3::before,.week[open]>summary::before{transform:rotate(90deg)}
+.code{color:var(--c);margin-right:6px}
+.tag{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.sub{font-size:.88rem;color:var(--muted)}
+.links{margin:10px 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.open{font-weight:600;font-size:.9rem;color:var(--c);text-decoration:none;border:1px solid var(--c);border-radius:8px;padding:6px 12px}
+.open:hover{background:var(--c);color:var(--surface)}
+.week{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.week>summary{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.week>summary::before{margin-right:-4px}
+.week>summary b{font-weight:600}
+.week>summary .tp{flex:1 1 220px;color:var(--ink)}
+.days{display:grid;gap:4px;margin-top:8px}
+.day{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--line)}
+.day.rest{background:transparent;border-style:dashed;color:var(--muted)}
+.day.done span.tx{text-decoration:line-through;color:var(--muted)}
+.dl{flex:none;width:92px;font-weight:600;font-size:.86rem;padding-top:2px}
+.tx{flex:1;min-width:0;font-size:.95rem}
+.chk{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--muted);background:transparent;cursor:pointer;display:grid;place-items:center;color:transparent;font-size:14px;line-height:1;padding:0}
+.chk[aria-pressed="true"]{background:var(--done);border-color:var(--done);color:#fff}
+.mk{margin-top:6px}
+.empty{padding:30px 0;color:var(--muted)}
+.tw h2{font-size:1.5rem;margin:26px 0 4px}
+.src{margin-top:36px;font-size:.88rem;color:var(--muted)}
+.src a{color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:560px){.dl{width:64px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Study Modules</h1>
+      <p class="lede">The AI/ML and Quant Finance roadmaps turned into a plan you can follow: every course is split into weeks, and every week into six study days and a rest day.</p>
+    </div>
+    <button class="btn" id="theme" type="button">Switch theme</button>
+  </div>
+
+  <div class="setup">
+    <label for="start">Start date</label>
+    <input type="date" id="start">
+    <span>Set it to see calendar dates and your current week. The plan assumes about 10 hours a week.</span>
+  </div>
+
+  <div class="prog" id="prog"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="view"></div>
+
+  <p class="src">Built from the roadmaps at
+    <a href="https://jagataseth.blogspot.com/2026/03/my-roadmap-to-becoming-expert-at-aiml.html">AI/ML</a> and
+    <a href="https://jagataseth.blogspot.com/2026/03/my-roadmap-to-becoming-expert-at-quant.html">Quant Finance</a>.
+    The week and day breakdown is a suggested pacing; adjust it to your own speed. Progress is saved in this browser only.</p>
+</div>
+
+<script>
+const AI="AI/ML",Q="Quant Finance",TRACKS=[AI,Q];
+const O="https://ocw.mit.edu/courses/";
+const PH=["Scope the project and set a first milestone","Set up data, repository and tools","Build the core, first working version","Extend the core and handle edge cases","Test, evaluate and fix the biggest weakness","Polish, write up and publish"];
+// [id, track, year, topic, code, title, url, kind, startWeek, endWeek, weeklyTopics]
+const RAW=[
+["a1",AI,1,"Programming","6.0001","Introduction to Computer Science and Programming in Python",O+"6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/","Course",1,10,["Python basics: variables, types, branching","Loops, strings, guess-and-check","Bisection search, floats, approximation","Functions, scope, decomposition","Tuples, lists, aliasing, mutability","Recursion and dictionaries","Testing, debugging, exceptions","Object-oriented programming: classes","Inheritance and class design","Complexity, searching and sorting"]],
+["la",AI,1,"Math","18.06","Linear Algebra",O+"18-06-linear-algebra-spring-2010/","Course",1,18,["Geometry of linear equations, elimination","Matrix operations, inverses, LU factorization","Vector spaces, column space, null space","Solving Ax=b, independence, basis, dimension","The four fundamental subspaces","Orthogonality, projections, least squares","Determinants","Eigenvalues and eigenvectors","Diagonalization, differential equations, Markov matrices","Symmetric matrices, positive definiteness, SVD"]],
+["a2",AI,1,"Programming","6.0002","Introduction to Computational Thinking and Data Science",O+"6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/","Course",11,22,["Optimization and the knapsack problem","Graph theory and shortest paths","Stochastic thinking and probability","Random walks","Monte Carlo simulation","Sampling and confidence intervals","Experimental data and curve fitting","Statistical fallacies, intro to machine learning","Clustering and classification"]],
+["a3",AI,1,"Math","18.01","Single Variable Calculus",O+"18-01-single-variable-calculus-fall-2006/","Course",19,40,["Limits, continuity, derivatives","Differentiation rules and the chain rule","Implicit differentiation and inverse functions","Linear approximation and optimization","Related rates, curve sketching, mean value theorem","Integrals and the Fundamental Theorem","Techniques of integration","Applications of integration","Parametric and polar curves","Sequences, series and Taylor approximations"]],
+["a5",AI,1,"Discrete Math","6.042J","Mathematics for Computer Science",O+"6-042j-mathematics-for-computer-science-fall-2010/","Course",23,36,["Logic and proof methods","Induction and well ordering","Number theory and modular arithmetic","Graph theory","Counting and combinatorics","Intro to probability","Expectation and deviation","Recurrences and asymptotics"]],
+["aj1",AI,1,"Project","","Project: simulation and data-analysis study in Python","","Project",41,52,PH],
+["a6",AI,2,"Algorithms","6.006","Introduction to Algorithms",O+"6-006-introduction-to-algorithms-fall-2011/","Course",1,12,["Algorithmic thinking, peak finding, document distance","Sorting and heaps","Hashing","Binary search trees and AVL trees","Counting and radix sort","Graph search: BFS, DFS, topological sort","Shortest paths: Dijkstra, Bellman-Ford","Dynamic programming","Complexity review and problem solving"]],
+["a7",AI,2,"Systems","6.004","Computation Structures",O+"6-004-computation-structures-spring-2017/","Course",13,26,["Information encoding and digital abstraction","CMOS and logic gates","Combinational logic","Sequential logic and state machines","Instruction sets and assembly","Processors and pipelining","Caches and the memory hierarchy","Virtual memory, I/O and operating system basics"]],
+["a10",AI,2,"Side Knowledge","","Operating Systems: Three Easy Pieces","https://pages.cs.wisc.edu/~remzi/OSTEP/","Book",13,40,["Virtualization: processes and CPU scheduling","Virtualization: address spaces and paging","Concurrency: threads and locks","Concurrency: condition variables and bugs","Persistence: I/O devices and disks","Persistence: file systems"]],
+["a8",AI,2,"Software Construction","6.005","Elements of Software Construction",O+"6-005-elements-of-software-construction-fall-2008/","Course",27,36,["Static checking, testing, code review","Specifications and designing specs","Abstract data types and invariants","Concurrency: threads and race conditions","Locks and message passing","Recursive data types, grammars, parsing"]],
+["a9",AI,2,"Probability","6.041","Probabilistic Systems Analysis and Applied Probability",O+"6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/","Course",37,48,["Probability models and axioms","Conditioning and Bayes’ rule","Discrete random variables and expectation","Continuous random variables","Multiple random variables and covariance","Limit theorems","Bayesian inference","Markov chains"]],
+["a11",AI,2,"Side Knowledge","","CS50’s Introduction to Databases with SQL","https://cs50.harvard.edu/sql/","Course",41,46,["Relating: tables and keys","Querying: SELECT and JOIN","Designing: ER diagrams","Writing: INSERT, UPDATE, DELETE","Optimizing: indexes","Scaling databases"]],
+["aj2",AI,2,"Project","","Project: build a small database engine or interpreter","","Project",45,52,PH],
+["a12",AI,3,"Artificial Intelligence","6.034","Artificial Intelligence",O+"6-034-artificial-intelligence-fall-2010/","Course",1,12,["Search: DFS, BFS, A*","Constraint satisfaction","Games: minimax and alpha-beta","Rule-based systems","Nearest neighbors and decision trees","Neural networks and backpropagation","SVMs and boosting","Probabilistic inference and Bayes nets","Genetic algorithms"]],
+["a13",AI,3,"Machine Learning","6.036","Introduction to Machine Learning",O+"6-036-introduction-to-machine-learning-fall-2020/","Course",13,26,["Perceptron and linear classifiers","Features and regularization","Gradient descent","Regression and logistic regression","Neural networks and backpropagation","Convolutional networks","Sequence models and Transformers","Reinforcement learning basics","Nonparametric methods"]],
+["a14",AI,3,"Core Theory Books","","Pattern Recognition and Machine Learning","https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/","Book",27,42,["Introduction, probability, decision theory","Probability distributions","Linear models for regression","Linear models for classification","Neural networks","Kernel methods and SVMs","Graphical models","Mixture models and EM","Variational inference and sampling","Sequential data and combining models"]],
+["a15",AI,3,"Core Theory Books","","Deep Learning","https://www.deeplearningbook.org/","Book",35,50,["Applied math: linear algebra, probability, information theory","Machine learning basics","Deep feedforward networks","Regularization","Optimization for training","Convolutional networks","Recurrent networks","Practical methodology","Autoencoders and representation learning","Deep generative models"]],
+["aj3",AI,3,"Project","","Project: implement core ML algorithms from scratch with NumPy","","Project",43,52,PH],
+["a16",AI,4,"MIT Base","6.S191","Introduction to Deep Learning",O+"6-s191-introduction-to-deep-learning-january-iap-2020/","Course",1,6,["Deep learning foundations","Sequence modeling and attention","Convolutional networks","Generative models","Deep reinforcement learning","Limitations and new frontiers"]],
+["a17",AI,4,"Advanced Deep Learning","CS231n","Convolutional Neural Networks for Visual Recognition","http://cs231n.stanford.edu/","Course",7,22,["Image classification, kNN, linear classifiers","Loss functions and optimization","Backpropagation","Training neural networks: tricks and tuning","CNN architectures","Detection and segmentation","Transformers and attention","Generative models: GANs and diffusion","Visualizing and understanding networks"]],
+["a18",AI,4,"Advanced Deep Learning","CS224n","Natural Language Processing with Deep Learning","http://web.stanford.edu/class/cs224n/","Course",23,38,["Word vectors","Neural classifiers and backprop","RNNs and LSTMs","Seq2seq and attention","Transformers","Pretraining: BERT and GPT","Prompting, RLHF and scaling","QA and text generation","Final project"]],
+["aj4",AI,4,"Project","","Project: reproduce a deep learning paper","","Project",39,52,PH],
+["a19",AI,5,"Advanced ML","6.867","Machine Learning",O+"6-867-machine-learning-fall-2006/","Course",1,14,["Linear regression and maximum likelihood","Classification and logistic regression","Regularization and SVMs","Kernels","Boosting and ensembles","Neural networks","Mixture models and EM","Graphical models and HMMs","Learning theory"]],
+["a20",AI,5,"Reinforcement Learning / Control","6.832","Underactuated Robotics",O+"6-832-underactuated-robotics-spring-2009/","Course",15,28,["Dynamics and nonlinear systems","Optimal control and LQR","Trajectory optimization","Lyapunov analysis","Model-predictive control","Policy search and RL","Locomotion and manipulation"]],
+["aj5",AI,5,"Project","","Project: reproduce a recent paper and write a short report","","Project",29,52,PH],
+["a21",AI,5,"Research Papers (daily)","","NeurIPS","https://neurips.cc/","Conference",29,36,["optimization and theory","generative models","reinforcement learning","representation learning"]],
+["a22",AI,5,"Research Papers (daily)","","ICML","https://icml.cc/","Conference",37,44,["learning theory","deep learning methods","probabilistic methods","applications"]],
+["a23",AI,5,"Research Papers (daily)","","CVPR","https://cvpr.thecvf.com/","Conference",45,52,["recognition and detection","3D vision","video understanding","vision-language models"]],
+["q1",Q,1,"Python","","CS50’s Introduction to Programming with Python","https://cs50.harvard.edu/python/","Course",1,10,["Functions and variables","Conditionals","Loops","Exceptions","Libraries","Unit tests","File I/O","Regular expressions","Object-oriented programming","Final project"]],
+["q5",Q,1,"Practice","","LeetCode","https://leetcode.com/","Practice",3,52,["arrays and strings (easy)","hash maps and two pointers","stacks, queues and linked lists","binary search and sorting","trees and recursion","graphs: BFS and DFS","dynamic programming basics","mixed medium problems"]],
+["q2",Q,1,"Python","","Python for Data Analysis","","Book",11,20,["NumPy basics","pandas data structures","Loading and saving data","Cleaning and preparing data","Joining, combining and reshaping","Plotting and visualization","Aggregation and groupby","Time series","Advanced pandas","Modeling and case studies"]],
+["q3",Q,1,"Probability","","Introduction to Probability (Stat 110)","https://projects.iq.harvard.edu/stat110/home","Course",21,34,["Probability and counting","Conditional probability and Bayes’ rule","Random variables and distributions","Expectation and indicators","Continuous distributions","Moments and MGFs","Joint distributions","Transformations","Conditional expectation","Inequalities and limit theorems","Markov chains"]],
+["la",Q,1,"Linear Algebra","18.06","Linear Algebra",O+"18-06-linear-algebra-spring-2010/","Course",35,52,["Geometry of linear equations, elimination","Matrix operations, inverses, LU factorization","Vector spaces, column space, null space","Solving Ax=b, independence, basis, dimension","The four fundamental subspaces","Orthogonality, projections, least squares","Determinants","Eigenvalues and eigenvectors","Diagonalization, differential equations, Markov matrices","Symmetric matrices, positive definiteness, SVD"]],
+["qj1",Q,1,"Project","","Project: backtest a simple strategy on real data with pandas","","Project",45,52,PH],
+["q6",Q,2,"Statistics","","All of Statistics","https://www.stat.cmu.edu/~larry/all-of-statistics/","Book",1,14,["Probability and random variables","Expectation, inequalities, convergence","Models and estimation","Confidence sets and hypothesis testing","Bayesian inference","Decision theory","Linear and logistic regression","Multivariate models","Bootstrap and MCMC","Nonparametric methods"]],
+["q7",Q,2,"Machine Learning","","Machine Learning (Coursera)","https://www.coursera.org/learn/machine-learning","Course",15,24,["Linear regression and gradient descent","Logistic regression and regularization","Neural networks","Bias, variance and practical advice","Support vector machines","K-means and PCA","Anomaly detection and recommenders","Large-scale machine learning"]],
+["q8",Q,2,"Machine Learning","","Hands-On Machine Learning with Scikit-Learn","","Book",25,36,["The ML landscape and an end-to-end project","Classification","Training models","SVMs, trees and ensembles","Dimensionality reduction","Unsupervised learning","Neural networks with Keras","Training deep networks"]],
+["q9",Q,2,"Time Series","","Time Series Analysis","","Book",37,46,["Stationarity, trend, seasonality","ACF and PACF","AR, MA and ARMA models","ARIMA and forecasting","GARCH and volatility","State space models and Kalman filters","Cointegration and multivariate series"]],
+["q10",Q,2,"C++","","A Tour of C++","","Book",41,48,["Basics, types, pointers","User-defined types and classes","Modularity and error handling","Templates","The standard library: containers and algorithms","Concurrency and utilities"]],
+["qj2",Q,2,"Project","","Project: compare time-series forecasting models","","Project",47,52,PH],
+["q11",Q,3,"Derivatives","","Options, Futures, and Other Derivatives","","Book",1,20,["Introduction, forwards and futures","Hedging and interest rates","Swaps","Options mechanics and properties","Option trading strategies","Binomial trees","Wiener processes and Itô’s lemma","The Black-Scholes-Merton model","The Greeks and hedging","Volatility smiles","Exotic options and Monte Carlo","Value at risk and credit risk"]],
+["q12",Q,3,"Deep Learning","","Deep Learning Specialization","https://www.coursera.org/specializations/deep-learning","Course",15,28,["Neural networks and deep learning","Improving deep networks: tuning and regularization","Structuring ML projects","Convolutional neural networks","Sequence models"]],
+["q13",Q,3,"Algorithms","","Introduction to Algorithms","","Book",29,46,["Foundations and growth of functions","Sorting and order statistics","Heaps, hash tables, search trees","Dynamic programming","Greedy algorithms","Graph algorithms","Shortest paths and flow","NP-completeness"]],
+["qj3",Q,3,"Project","","Project: build an option pricing library","","Project",43,52,PH],
+["q14",Q,4,"Market Microstructure","","Algorithmic Trading and DMA","","Book",1,12,["Market structure and exchanges","Order types and order books","Execution algorithms: VWAP, TWAP","Market impact and transaction costs","Market making and liquidity","High-frequency strategies","Backtesting and cost analysis"]],
+["q15",Q,4,"Quant ML","","Advances in Financial Machine Learning","","Book",13,30,["Financial data structures and bars","Labeling and meta-labeling","Sample weights","Fractional differentiation","Ensemble methods","Cross-validation in finance","Feature importance","Hyperparameter tuning","Bet sizing","Backtest statistics and pitfalls"]],
+["q16",Q,4,"Reinforcement Learning","","Reinforcement Learning Specialization","https://www.coursera.org/specializations/reinforcement-learning","Course",31,46,["Fundamentals of RL and MDPs","Sample-based learning: Monte Carlo and TD","Prediction and control with function approximation","Capstone: a complete RL system"]],
+["qj4",Q,4,"Project","","Project: research a trading signal with order-book and ML features","","Project",41,52,PH],
+["q17",Q,5,"Stochastic Processes","18.445","Introduction to Stochastic Processes",O+"18-445-introduction-to-stochastic-processes/","Course",1,14,["Probability review","Markov chains: classification","Stationary distributions and convergence","Mixing times","Branching processes","Poisson processes","Martingales","Brownian motion"]],
+["q18",Q,5,"Practice Platform","","Kaggle","https://www.kaggle.com/","Competition",15,52,["tabular starter competitions","feature engineering","gradient boosting and ensembles","time-series competitions","medal-level targets"]],
+["qj5",Q,5,"Project","","Project: end-to-end quant research report","","Project",29,52,PH]
+];
+const C=RAW.map(a=>({id:a[0],track:a[1],year:a[2],topic:a[3],code:a[4],title:a[5],url:a[6],kind:a[7],s:a[8],e:a[9],t:a[10]}));
+const GOALS={};
+GOALS[AI]={
+1:["Foundations: code, calculus and linear algebra",["Write and test Python programs using recursion and classes","Model uncertainty with simulations","Solve linear systems, find eigenvalues, differentiate and integrate"]],
+2:["Core computer science and rigor",["Analyze algorithms and implement graphs and dynamic programming","Explain how a program runs, from logic gates to caches","Write specified, concurrent code and query databases with SQL"]],
+3:["AI and machine learning",["Build game-playing and search programs","Train classic ML models and explain why they work","Read the PRML and Deep Learning books with the mathematics"]],
+4:["Deep learning",["Build and train CNNs and Transformers","Explain attention, pretraining and scaling","Reproduce results from a published paper"]],
+5:["Research level",["Reason about learning theory and optimal control","Read a paper a day and keep notes","Reproduce a recent paper and write it up"]]};
+GOALS[Q]={
+1:["Python, probability and linear algebra",["Write and test Python and pandas code","Solve probability problems with Bayes and expectation","Backtest a first simple strategy"]],
+2:["Statistics, ML and time series",["Estimate, test and fit statistical models","Build ML pipelines with scikit-learn","Forecast time series and read C++ code"]],
+3:["Derivatives, deep learning and algorithms",["Price options with trees, Black-Scholes and Monte Carlo","Train deep networks","Analyze algorithm complexity"]],
+4:["Market microstructure and quant ML",["Understand order books and execution cost","Apply machine learning to financial data without leakage","Train agents with reinforcement learning"]],
+5:["Stochastic processes and practice",["Work with Markov chains, martingales and Brownian motion","Compete on Kaggle","Produce an end-to-end research report"]]};
+
+const TPL={
+Course:["Watch the lectures on {t}. Pause to take notes.","Finish the lectures and read the notes or slides on {t}.","Write a one-page summary of {t} in your own words and make flashcards.","Work the problem set on {t} before looking at any solutions.","Apply it: write code or work an example using {t}.","Review mistakes, redo missed problems and test yourself without notes."],
+Book:["Read the first half of this week’s chapters on {t}.","Read the rest of the chapters on {t} and mark anything unclear.","Summarize {t} in your own words and make flashcards.","Do the end-of-chapter exercises on {t}.","Implement an example from {t} in code or on paper.","Review: redo hard exercises and explain {t} aloud without notes."],
+Practice:["Solve 2 easy problems on {t}.","Solve 2 problems on {t}; write your approach before coding.","Re-solve a problem you got stuck on earlier, from scratch.","Solve 1–2 new problems on {t} and note the pattern used.","Read the best solutions to this week’s problems and compare.","Timed mock: 2 problems in 45 minutes, then review."],
+Competition:["Study a top notebook on {t}.","Reproduce its main steps on your own.","Improve the features or model for {t}.","Run cross-validation and compare scores.","Submit and record the leaderboard result.","Write a short post-mortem: what worked and what did not."],
+Conference:["Read 1 paper on {t}: abstract, figures, then method.","Read 1 paper on {t} and note the key idea in two sentences.","Read 1 paper on {t} and list its limitations.","Read 1 paper on {t} and explain it to someone else.","Skim 3 more papers on {t} and rank them.","Write a one-page summary of this week’s papers and open questions."],
+Project:["Plan: {t}.","Work session: {t}.","Work session: {t}.","Work session: {t}.","Work session: {t}.","Write up this week’s progress and commit your work."]};
+const REST="Rest day. Skim your notes for 15 minutes or take the day off.";
+
+let S={d:{},start:"",theme:""},V={tab:"week",year:1},ST={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function load(){try{const r=localStorage.getItem("study-modules-v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
+function save(){try{localStorage.setItem("study-modules-v1",JSON.stringify(S))}catch(e){}}
+const tc=t=>"t"+TRACKS.indexOf(t);
+const N=c=>c.e-c.s+1;
+const key=(c,n,d)=>c.id+"|"+n+"|"+d;
+const isOpen=(k,d)=>k in ST?ST[k]:d;
+function topicOf(c,n){return c.t[Math.min(c.t.length-1,Math.floor((n-1)*c.t.length/N(c)))]}
+function addDays(d,k){const x=new Date(d.getTime());x.setDate(x.getDate()+k);return x}
+function startDate(){return S.start?new Date(S.start+"T00:00:00"):null}
+function weekStart(c,n){const sd=startDate();return sd?addDays(sd,((c.year-1)*52+c.s+n-2)*7):null}
+const fd=d=>d.toLocaleDateString(undefined,{day:"numeric",month:"short"});
+const fdw=d=>d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
+function wkDone(c,n){let k=0;for(let d=1;d<=6;d++)if(S.d[key(c,n,d)])k++;return k}
+function cDone(c){let k=0;for(let n=1;n<=N(c);n++)k+=wkDone(c,n);return k}
+const cTotal=c=>N(c)*6;
+
+function renderProg(){
+  $("prog").innerHTML=TRACKS.map(t=>{
+    let a=0,b=0;C.filter(c=>c.track===t).forEach(c=>{a+=cDone(c);b+=cTotal(c)});
+    const p=b?Math.round(a/b*100):0;
+    return `<div class="pcard ${tc(t)}"><b>${p}%</b><span>${esc(t)}: ${a} of ${b} study days</span><div class="bar"><i style="width:${p}%"></i></div></div>`}).join("");
+}
+function renderTabs(){
+  $("tabs").innerHTML=`<button class="tab" role="tab" data-tab="week" aria-selected="${V.tab==="week"}">This week</button>`+
+    TRACKS.map(t=>`<button class="tab ${tc(t)}" role="tab" data-tab="${esc(t)}" aria-selected="${V.tab===t}">${esc(t)}</button>`).join("");
+}
+function weekHTML(c,n,pfx,dflt){
+  const k=pfx+":"+c.id+":"+n,ws=weekStart(c,n),done=wkDone(c,n),top=topicOf(c,n);
+  let h=`<details class="week" data-k="${esc(k)}" ${isOpen(k,dflt)?"open":""}><summary><b>Week ${n} of ${N(c)}</b>${ws?`<span class="sub">${fd(ws)} to ${fd(addDays(ws,6))}</span>`:""}<span class="tp">${esc(top)}</span><span class="sub">${done}/6 days</span></summary><div class="days">`;
+  TPL[c.kind].forEach((tx,i)=>{
+    const d=i+1,on=!!S.d[key(c,n,d)],kk=key(c,n,d);
+    h+=`<div class="day ${on?"done":""}"><button class="chk" data-day="${esc(kk)}" aria-pressed="${on}" aria-label="Mark day ${d} as ${on?"not done":"done"}">&#10003;</button><span class="dl">${ws?fdw(addDays(ws,i)):"Day "+d}</span><span class="tx">${esc(tx.replace("{t}",top))}</span></div>`;
+  });
+  h+=`<div class="day rest"><span class="chk" style="visibility:hidden"></span><span class="dl">${ws?fdw(addDays(ws,6)):"Day 7"}</span><span class="tx">${REST}</span></div></div>
+  <button class="btn mk" data-wk="${esc(c.id+"|"+n)}">${done===6?"Clear this week":"Mark all 6 days done"}</button></details>`;
+  return h;
+}
+function courseHTML(c){
+  const k="c:"+c.track+":"+c.id,open=isOpen(k,false),done=cDone(c),tot=cTotal(c),p=Math.round(done/tot*100);
+  let h=`<details class="course ${tc(c.track)}" id="${esc(k.replace(/[^\w]/g,"_"))}" data-k="${esc(k)}" ${open?"open":""}><summary><div class="c-head"><h3>${c.code?`<span class="code">${esc(c.code)}</span>`:""}${esc(c.title)}</h3><span class="tag">Weeks ${c.s}–${c.e}</span><span class="tag">${c.kind}</span><span class="sub">${done} of ${tot} days</span></div><div class="bar"><i style="width:${p}%"></i></div></summary><div class="body" data-cid="${c.id}">`;
+  if(open)h+=courseBody(c);
+  return h+"</div></details>";
+}
+function courseBody(c){
+  let h=`<div class="links">${c.url?`<a class="open" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Open course page</a>`:`<span class="sub">No link yet for this item.</span>`}<span class="sub">${N(c)} weeks, 6 study days each</span></div>`;
+  for(let n=1;n<=N(c);n++)h+=weekHTML(c,n,"w:"+c.track,false);
+  return h;
+}
+function trackView(t){
+  const yrs=[...new Set(C.filter(c=>c.track===t).map(c=>c.year))].sort();
+  if(!yrs.includes(V.year))V.year=yrs[0];
+  const cs=C.filter(c=>c.track===t&&c.year===V.year).sort((a,b)=>a.s-b.s),g=GOALS[t][V.year];
+  let h=`<div class="${tc(t)}"><div class="chips">${yrs.map(y=>`<button class="chip" data-year="${y}" aria-pressed="${V.year===y}">Year ${y}${t===Q&&y===5?"+":""}</button>`).join("")}</div>
+  <div class="goal"><h2>${esc(g[0])}</h2><p>By the end of this year you can:</p><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <h2 class="sec">Year timeline (52 weeks)</h2><div class="gantt"><div class="g-axis"><span>Week 1</span><span>13</span><span>26</span><span>39</span><span>52</span></div>`;
+  cs.forEach(c=>{h+=`<button class="g-row" data-go="${c.id}"><small><b>${c.code?esc(c.code)+" ":""}</b>${esc(c.title)} <span class="sub">(weeks ${c.s}–${c.e})</span></small><div class="g-track"><i style="left:${(c.s-1)/52*100}%;width:${N(c)/52*100}%"></i></div></button>`});
+  h+=`</div><h2 class="sec">Courses and weekly plans</h2>`+cs.map(courseHTML).join("")+"</div>";
+  return h;
+}
+function thisWeek(){
+  const sd=startDate();
+  if(!sd)return '<div class="empty">Set your start date above and this page will show what to study today and this week, for both tracks.</div>';
+  const today=new Date();today.setHours(0,0,0,0);
+  const g=Math.floor((today-sd)/864e5/7)+1;
+  if(g<1)return `<div class="empty">Your plan starts on ${fdw(sd)}.</div>`;
+  const yr=Math.floor((g-1)/52)+1,wk=(g-1)%52+1;
+  if(yr>5)return '<div class="empty">You have reached the end of the five-year roadmap.</div>';
+  let h=`<p class="lede" style="margin:0 0 6px">Year ${yr}, week ${wk} of 52.</p><div class="tw">`;
+  TRACKS.forEach(t=>{
+    const act=C.filter(c=>c.track===t&&c.year===yr&&c.s<=wk&&wk<=c.e);
+    const next=C.filter(c=>c.track===t&&c.year===yr&&c.s>wk).sort((a,b)=>a.s-b.s)[0];
+    h+=`<div class="${tc(t)}"><h2>${esc(t)}</h2>`;
+    if(!act.length)h+='<p class="sub">Nothing scheduled this week.</p>';
+    act.forEach(c=>{const n=wk-c.s+1;h+=`<div class="course ${tc(t)}"><div class="c-head"><h3>${c.code?`<span class="code">${esc(c.code)}</span>`:""}${esc(c.title)}</h3><span class="tag">${c.kind}</span></div>${weekHTML(c,n,"tw",true)}</div>`});
+    if(next)h+=`<p class="sub">Up next: ${esc(next.title)} starts in week ${next.s}.</p>`;
+    h+="</div>";
+  });
+  return h+"</div>";
+}
+function renderView(){
+  renderProg();renderTabs();
+  $("view").innerHTML=V.tab==="week"?thisWeek():trackView(V.tab);
+}
+function rerender(focus){
+  renderView();
+  if(focus){const el=[...document.querySelectorAll("[data-day],[data-wk]")].find(e=>(e.dataset.day||e.dataset.wk)===focus);if(el)el.focus({preventScroll:true})}
+}
+document.addEventListener("click",e=>{
+  const dy=e.target.closest("[data-day]"),wk=e.target.closest("[data-wk]"),tab=e.target.closest("[data-tab]"),yr=e.target.closest("[data-year]"),go=e.target.closest("[data-go]");
+  if(dy){S.d[dy.dataset.day]=!S.d[dy.dataset.day];if(!S.d[dy.dataset.day])delete S.d[dy.dataset.day];save();rerender(dy.dataset.day)}
+  else if(wk){
+    const [id,n]=wk.dataset.wk.split("|"),c=C.find(x=>x.id===id),all=wkDone(c,+n)===6;
+    for(let d=1;d<=6;d++){const k=key(c,+n,d);if(all)delete S.d[k];else S.d[k]=true}
+    save();rerender(wk.dataset.wk);
+  }else if(tab){V.tab=tab.dataset.tab;renderView()}
+  else if(yr){V.year=+yr.dataset.year;renderView()}
+  else if(go){
+    const c=C.find(x=>x.id===go.dataset.go&&x.track===V.tab),k="c:"+c.track+":"+c.id;
+    ST[k]=true;renderView();
+    const el=document.getElementById(k.replace(/[^\w]/g,"_"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
+document.addEventListener("toggle",e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  ST[k]=e.target.open;
+  if(k.startsWith("c:")&&e.target.open){
+    const b=e.target.querySelector(".body");
+    if(b&&!b.children.length){const c=C.find(x=>x.id===b.dataset.cid&&k==="c:"+x.track+":"+x.id);if(c)b.innerHTML=courseBody(c)}
+  }
+},true);
+$("start").addEventListener("change",e=>{S.start=e.target.value;save();renderView()});
+$("theme").onclick=()=>{
+  const d=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);
+  S.theme=d?"light":"dark";document.documentElement.dataset.theme=S.theme;save();
+};
+load();
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+$("start").value=S.start||"";
+if(S.start)V.tab="week";else V.tab=AI;
+renderView();
+</script>
+</body>
+</html>
